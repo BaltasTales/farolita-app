@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { APP_NAME, TAGLINE } from "@/config";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/components/Language";
 import "./globals.css";
 
@@ -21,7 +22,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <LanguageProvider>
           <Header />
-          <main className="mx-auto w-full max-w-xl px-5 pb-16">{children}</main>
+          <main className="mx-auto w-full max-w-xl px-5 pb-8">{children}</main>
+          <Footer />
         </LanguageProvider>
       </body>
     </html>
