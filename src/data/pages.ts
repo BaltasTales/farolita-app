@@ -13,6 +13,7 @@ export type PublicPage = {
   slug: string;
   occasion: string;
   ownerName: string;
+  wish: string;
   shoeColor: string;
   accent: string;
   unlockAt: string;
@@ -28,6 +29,7 @@ export type OwnerView = PublicPage & {
 
 type DbPage = {
   id: string; slug: string; occasion: string; owner_name: string;
+  wish: string | null;
   shoe_color: string; accent: string; unlock_at: string;
   owner_code_hash: string; created_at: string;
 };
@@ -39,6 +41,7 @@ type DbCard = {
 function toPage(r: DbPage): PageRow {
   return {
     id: r.id, slug: r.slug, occasion: r.occasion, ownerName: r.owner_name,
+    wish: r.wish ?? "",
     shoeColor: r.shoe_color, accent: r.accent,
     unlockAt: new Date(r.unlock_at).toISOString(),
     ownerCodeHash: r.owner_code_hash,
@@ -74,14 +77,14 @@ async function cardsForPage(pageId: string): Promise<CardRow[]> {
 }
 
 export async function createPage(input: {
-  ownerName: string; shoeColor: string; accent: string;
+  ownerName: string; wish: string; shoeColor: string; accent: string;
 }): Promise<{ slug: string; ownerCode: string }> {
   const ownerCode = makeOwnerCode();
   // Retry a couple of times in the rare case a slug collides.
   for (let attempt = 0; attempt < 5; attempt++) {
     const page: PageRow = {
       id: makeId(), slug: makeSlug(input.ownerName),
-      occasion: DEFAULT_OCCASION, ownerName: input.ownerName,
+      occasion: DEFAULT_OCCASION, ownerName: input.ownerName, wish: input.wish,
       shoeColor: input.shoeColor, accent: input.accent,
       unlockAt: OCCASIONS[DEFAULT_OCCASION].unlockAt,
       ownerCodeHash: hashOwnerCode(ownerCode),
@@ -94,9 +97,9 @@ export async function createPage(input: {
       } else {
         await query(
           `INSERT INTO farolita_pages
-             (id, slug, occasion, owner_name, shoe_color, accent, unlock_at, owner_code_hash)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-          [page.id, page.slug, page.occasion, page.ownerName, page.shoeColor,
+             (id, slug, occasion, owner_name, wish, shoe_color, accent, unlock_at, owner_code_hash)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+          [page.id, page.slug, page.occasion, page.ownerName, page.wish, page.shoeColor,
            page.accent, page.unlockAt, page.ownerCodeHash]);
       }
       return { slug: page.slug, ownerCode };
@@ -109,7 +112,7 @@ export async function createPage(input: {
 
 function toPublic(page: PageRow, cards: CardRow[]): PublicPage {
   return {
-    slug: page.slug, occasion: page.occasion, ownerName: page.ownerName,
+    slug: page.slug, occasion: page.occasion, ownerName: page.ownerName, wish: page.wish ?? "",
     shoeColor: page.shoeColor, accent: page.accent,
     unlockAt: effectiveUnlock(page.unlockAt).toISOString(),
     createdAt: page.createdAt, cardCount: cards.length,

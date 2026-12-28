@@ -27,6 +27,7 @@ export const UNLOCK_OVERRIDE = process.env.UNLOCK_AT
 export const MAX_CARDS_PER_PAGE = 200;
 export const MAX_MESSAGE_CHARS = 500;
 export const MAX_NAME_CHARS = 40;
+export const MAX_WISH_CHARS = 120;
 
 export const SHOE_COLORS = ["red", "gold", "navy", "pink"] as const;
 export const ACCENTS = ["star", "crown", "heart"] as const;

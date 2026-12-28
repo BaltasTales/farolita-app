@@ -10,6 +10,7 @@ export default function LeaveCardPage({ params }: { params: Promise<{ slug: stri
   const { slug } = use(params);
   const { s } = useLanguage();
   const [ownerName, setOwnerName] = useState("");
+  const [wish, setWish] = useState("");
   const [missing, setMissing] = useState(false);
   const [cardColor, setCardColor] = useState<string>("red");
   const [cardStyle, setCardStyle] = useState<string>("plain");
@@ -26,6 +27,7 @@ export default function LeaveCardPage({ params }: { params: Promise<{ slug: stri
         if (!res.ok) { setMissing(true); return; }
         const page = await res.json();
         setOwnerName(page.ownerName);
+        setWish(page.wish ?? "");
       })
       .catch(() => setMissing(true));
   }, [slug]);
@@ -80,6 +82,12 @@ export default function LeaveCardPage({ params }: { params: Promise<{ slug: stri
       <h1 className="text-center font-display text-3xl text-noche-900 sm:text-4xl">
         {ownerName ? s.cardTitle(ownerName) : "…"}
       </h1>
+      {wish && (
+        <div className="mx-auto mt-4 max-w-md rounded-2xl border border-noche-800/15 bg-white/70 px-4 py-3 text-center">
+          <p className="text-sm font-semibold text-noche-900">👑 {s.wishHeading}</p>
+          <p className="mt-1 text-lg italic text-noche-900/80">“{wish}”</p>
+        </div>
+      )}
       <div className="mt-4 flex justify-center">
         <Envelope color={cardColor} style={cardStyle} size={130} />
       </div>

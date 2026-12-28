@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/Language";
 import { daysUntilUnlock } from "@/lib/unlock";
 
 type PublicPage = {
-  slug: string; ownerName: string; shoeColor: string; accent: string;
+  slug: string; ownerName: string; wish?: string; shoeColor: string; accent: string;
   unlockAt: string; createdAt: string; cardCount: number;
   cards: { cardColor: string; cardStyle: string }[]; unlocked: boolean;
 };
@@ -50,6 +50,12 @@ export default function PublicZapatoPage({ params }: { params: Promise<{ slug: s
       <ShoeScene shoeColor={page.shoeColor} accent={page.accent} cards={page.cards} />
       <h1 className="mt-4 font-display text-4xl italic text-noche-900">{s.zapatoOf(page.ownerName)}</h1>
       <p className="mt-1 text-noche-900/60">{s.madeOn(madeDate)}</p>
+      {page.wish && (
+        <div className="mt-4 rounded-2xl border border-noche-800/15 bg-white/70 px-4 py-3">
+          <p className="text-sm font-semibold text-noche-900">👑 {s.wishHeading}</p>
+          <p className="mt-1 text-lg italic text-noche-900/80">“{page.wish}”</p>
+        </div>
+      )}
       <hr className="my-4 border-noche-800/15" />
       <p className="font-semibold text-noche-900">{s.cardsIn(page.cardCount)}</p>
       <p className="text-noche-900/60">{page.unlocked || days === 0 ? s.opensToday : s.opensIn(days)}</p>

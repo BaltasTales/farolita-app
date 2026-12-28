@@ -11,6 +11,7 @@ export type PageRow = {
   slug: string;
   occasion: string;
   ownerName: string;
+  wish: string;
   shoeColor: string;
   accent: string;
   unlockAt: string;
@@ -69,6 +70,7 @@ export async function ensureTables(): Promise<void> {
           slug TEXT UNIQUE NOT NULL,
           occasion TEXT NOT NULL,
           owner_name TEXT NOT NULL,
+          wish TEXT NOT NULL DEFAULT '',
           shoe_color TEXT NOT NULL,
           accent TEXT NOT NULL,
           unlock_at TIMESTAMPTZ NOT NULL,
@@ -84,6 +86,7 @@ export async function ensureTables(): Promise<void> {
           card_style TEXT NOT NULL,
           created_at TIMESTAMPTZ NOT NULL DEFAULT now()
         );
+        ALTER TABLE farolita_pages ADD COLUMN IF NOT EXISTS wish TEXT NOT NULL DEFAULT '';
         CREATE INDEX IF NOT EXISTS farolita_cards_page_id_idx
           ON farolita_cards(page_id);
       `);

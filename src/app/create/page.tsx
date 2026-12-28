@@ -3,7 +3,7 @@
 // one-time reveal of the share link and private owner code.
 import { useState } from "react";
 import Link from "next/link";
-import { ACCENTS, MAX_NAME_CHARS, SHOE_COLORS } from "@/config";
+import { ACCENTS, MAX_NAME_CHARS, MAX_WISH_CHARS, SHOE_COLORS } from "@/config";
 import CopyButton from "@/components/CopyButton";
 import ShoeScene from "@/components/ShoeScene";
 import { useLanguage } from "@/components/Language";
@@ -13,6 +13,7 @@ type Created = { slug: string; ownerCode: string };
 export default function CreatePage() {
   const { s } = useLanguage();
   const [name, setName] = useState("");
+  const [wish, setWish] = useState("");
   const [shoeColor, setShoeColor] = useState<string>("red");
   const [accent, setAccent] = useState<string>("star");
   const [busy, setBusy] = useState(false);
@@ -27,7 +28,7 @@ export default function CreatePage() {
       const res = await fetch("/api/pages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ownerName: name, shoeColor, accent, website: "" }),
+        body: JSON.stringify({ ownerName: name, wish, shoeColor, accent, website: "" }),
       });
       if (!res.ok) throw new Error("failed");
       setCreated(await res.json());
@@ -84,6 +85,14 @@ export default function CreatePage() {
         onChange={(e) => setName(e.target.value)}
         maxLength={MAX_NAME_CHARS}
         placeholder={s.namePlaceholder}
+        className="mt-1 min-h-[52px] w-full rounded-xl border border-noche-800/25 bg-white/90 px-4 text-lg outline-none focus:border-noche-800"
+      />
+      <label className="mt-5 block text-sm font-semibold text-noche-900">{s.wishLabel}</label>
+      <input
+        value={wish}
+        onChange={(e) => setWish(e.target.value)}
+        maxLength={MAX_WISH_CHARS}
+        placeholder={s.wishPlaceholder}
         className="mt-1 min-h-[52px] w-full rounded-xl border border-noche-800/25 bg-white/90 px-4 text-lg outline-none focus:border-noche-800"
       />
       <p className="mt-5 text-sm font-semibold text-noche-900">{s.pickShoeColor}</p>
