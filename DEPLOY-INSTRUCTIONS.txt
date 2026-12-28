@@ -1,0 +1,109 @@
+FAROLITA — DEPLOY INSTRUCTIONS
+==============================
+Your Reyes app is built and tested. These are the steps only YOU can
+do, because they need your logins (GitHub, Neon, Vercel) — same
+accounts you used for Mi Arbolito and Santa Secreto. Everything else
+is done: no code to write, no SQL to run. The app creates its own
+database tables the first time someone uses it.
+
+Do ONE part at a time. After each part, send Muse a screenshot and
+wait for the OK before the next part. Never send passwords, codes, or
+connection strings in chat or screenshots — if a screen shows one,
+cover it or don't screenshot that part.
+
+You will need: farolita-app.zip (the app, ready to upload).
+
+------------------------------------------------------------
+PART 1 — Put the app on GitHub (about 5 minutes)
+------------------------------------------------------------
+1. Unzip farolita-app.zip on your computer. You get a folder
+   called "farolita-app".
+2. Go to github.com and log in.
+3. Click the "+" at the top right, then "New repository".
+4. Repository name: farolita
+   Leave everything else as it is. Do NOT check "Add a README".
+5. Click "Create repository".
+6. On the next page, click the link that says
+   "uploading an existing file".
+7. Open the unzipped "farolita-app" folder. Select EVERYTHING
+   INSIDE it (the files and folders inside, not the folder itself)
+   and drag them into the GitHub upload box.
+   Wait until all files finish uploading.
+8. Click the green "Commit changes" button.
+9. Screenshot the repository page (the file list) and send it to
+   Muse. Wait for the OK.
+
+------------------------------------------------------------
+PART 2 — Create the database on Neon (about 3 minutes)
+------------------------------------------------------------
+10. Go to neon.tech and log in (same account as Mi Arbolito).
+    If login acts strange, use a Chrome incognito window like
+    last time. Your Neon code is in your iPhone Passwords app —
+    search "neon", not "github". Never send the code to Muse.
+11. Click "New project" (or "Create project").
+    Name it: farolita
+    This is a NEW, separate database — it does not touch
+    Mi Arbolito's or Santa Secreto's databases.
+12. After it creates, click "Connect". Neon shows a
+    "Connection string" that looks like:
+    postgresql://user:password@ep-xxxx.aws.neon.tech/dbname?sslmode=require
+13. Click "Copy snippet" (or copy the whole connection string).
+    Keep it copied for Part 3. Treat it like a password —
+    do NOT paste it in chat and do NOT screenshot it.
+14. Tell Muse "Neon done" (no screenshot of the string).
+    Wait for the OK.
+
+------------------------------------------------------------
+PART 3 — Put the app live on Vercel (about 5 minutes)
+------------------------------------------------------------
+15. Go to vercel.com and log in (team: BaltasTales).
+16. Click "Add New…" then "Project".
+17. Find the "farolita" repository and click "Import".
+    Vercel should detect Next.js by itself.
+18. Before deploying, open "Environment Variables" and add ONE:
+      Name:  DATABASE_URL
+      Value: paste the Neon connection string from Part 2
+    Do not add any other variables. (Especially not UNLOCK_AT —
+    that one is for testing only and would open cartitas early.)
+19. Click "Deploy" and wait for it to finish.
+20. Click "Visit" and screenshot the homepage. Send it to Muse.
+    IMPORTANT: read the real address from your browser bar in the
+    screenshot — it will be something like farolita-xxxx.vercel.app.
+    Never guess the address; the plain name may belong to someone
+    else (remember mi-arbolito.vercel.app).
+
+------------------------------------------------------------
+PART 4 — Make YOUR zapato and share it (about 3 minutes)
+------------------------------------------------------------
+21. On the live site, tap "Make my zapato".
+22. Your name, pick your shoe color and emblem, tap
+    "Create my zapato".
+23. You get two things:
+    - Your share link (public — this goes on Instagram)
+    - Your private owner code (farolita-xxxx-xxxx-xxxx)
+    SAVE THE OWNER CODE NOW in your Passwords app. It is shown
+    only once. Without it you cannot open your cartitas on
+    January 6, and there is no recovery. Never share it, never
+    screenshot it, never send it to Muse.
+24. Tap "See my zapato page" and leave yourself one test cartita
+    through the share link. The count should show 1.
+25. Screenshot your public zapato page (not the code) and send
+    it to Muse to confirm everything is live.
+26. Share your link on your Instagram story. Ready-to-post text
+    is on your owner page (tap "Open it with your code" on the
+    homepage), in English and Spanish.
+
+Cartitas unlock January 6, 2027 at midnight, Los Angeles time.
+On January 6, open the site, tap "Open it with your code", enter
+your owner code, and tap each cartita to open it.
+
+------------------------------------------------------------
+OPTIONAL, LATER — the farolita.co domain
+------------------------------------------------------------
+You decided Dec 25: domain later, only when the build is real.
+farolita.co was $15.76 the first year at Porkbun, then $31.20/year
+(checked Dec 25, 2026 — price/availability can change). Buying it
+is optional; the free Vercel address works fine for Reyes. If you
+want it, tell Muse and we'll do it step by step together, then
+connect it in Vercel under Project → Settings → Domains.
+Your handles are already yours: @farolita.app on Instagram + TikTok.

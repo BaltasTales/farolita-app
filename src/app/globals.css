@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One job: page background — warm cream with a soft lantern glow. */
+/* Light-only design: stop phone browsers auto-darkening it into low contrast. */
+:root {
+  color-scheme: light only;
+}
+html {
+  background: #fbf3e4;
+}
+body {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(242,176,78,0.28) 0, transparent 340px),
+    radial-gradient(circle at 12% 18%, rgba(217,138,43,0.20) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 30%, rgba(217,138,43,0.20) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 66%, rgba(217,138,43,0.16) 0 2px, transparent 3px),
+    linear-gradient(180deg, #fbf3e4 0%, #f6e8cf 100%);
+  color: #211d3d;
+  min-height: 100dvh;
+}
